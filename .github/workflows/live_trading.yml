@@ -1,0 +1,103 @@
+
+name: ENSIM - Live Automatic Trading
+
+"on":
+  schedule:
+    - cron: "45 * * * *"
+    - cron: "15 * * * *"
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ensim-live-trading
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event_name == 'schedule' && github.event.schedule == '45 * * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install requests
+
+      - name: Configure Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Verify publication window
+        id: window
+        shell: bash
+        run: |
+          minute=$(date -u +%M)
+          minute=$((10#$minute))
+          if [ "$minute" -ge 40 ] && [ "$minute" -le 55 ]; then
+            echo "allowed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "allowed=false" >> "$GITHUB_OUTPUT"
+            echo "Late execution: no orders published"
+          fi
+
+      - name: Calculate decisions
+        if: steps.window.outputs.allowed == 'true'
+        run: python scripts/algorithm.py
+
+      - name: Prepare official decisions
+        if: steps.window.outputs.allowed == 'true'
+        run: python scripts/live_trading.py publish
+
+      - name: Publish to GitHub
+        if: steps.window.outputs.allowed == 'true'
+        run: |
+          git add decision.json trading_state.json
+          git commit -m "Automatic ENSIM trading decisions" || true
+          git pull --rebase origin main
+          git push origin main
+
+      - name: Return to HOLD
+        if: steps.window.outputs.allowed == 'true'
+        shell: bash
+        run: |
+          echo "Waiting for the market tick window"
+          sleep 1500
+          git pull --rebase origin main
+          python scripts/live_trading.py hold
+          git add decision.json
+          git commit -m "Automatic HOLD after trading window" || true
+          git push origin main
+
+  safety-reset:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '15 * * * *'
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Configure Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Force HOLD
+        run: |
+          git pull --rebase origin main
+          python scripts/live_trading.py hold
+          git add decision.json
+          git commit -m "Safety reset to HOLD" || true
+          git push origin main
