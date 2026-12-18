@@ -1910,6 +1910,45 @@
           "total_value": 18005.8
         }
       ]
+    },
+    {
+      "timestamp": "2026-12-18T14:57:19.791836+00:00",
+      "market_observations": 436,
+      "prices": {
+        "A": 5.3338,
+        "B": 11.3464,
+        "C": 0.7098
+      },
+      "comparison": [
+        {
+          "name": "Mon trader",
+          "trader_id": "aziz",
+          "cash": 16334.14,
+          "assets_value": 1813.08,
+          "total_value": 18147.22
+        },
+        {
+          "name": "Random Trader",
+          "trader_id": "random_trader",
+          "cash": 1499.16,
+          "assets_value": 17543.38,
+          "total_value": 19042.55
+        },
+        {
+          "name": "Random Buyer",
+          "trader_id": "random_buyer",
+          "cash": 0.0,
+          "assets_value": 18293.09,
+          "total_value": 18293.09
+        },
+        {
+          "name": "Random Seller",
+          "trader_id": "random_seller",
+          "cash": 18005.8,
+          "assets_value": 0.0,
+          "total_value": 18005.8
+        }
+      ]
     }
   ]
 }
