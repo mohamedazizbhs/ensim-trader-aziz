@@ -1,31 +1,31 @@
 {
-  "timestamp": "2026-12-28T00:55:35.374861+00:00",
+  "timestamp": "2026-12-28T07:57:39.334401+00:00",
   "prices": {
-    "A": 4.6345,
-    "B": 14.0542,
-    "C": 0.7563
+    "A": 4.7827,
+    "B": 14.0457,
+    "C": 0.74
   },
   "comparison": [
     {
       "name": "Mon trader",
       "trader_id": "aziz",
-      "cash": 374.16,
-      "assets_value": 18891.13,
-      "total_value": 19265.3
+      "cash": 262.72,
+      "assets_value": 18987.98,
+      "total_value": 19250.7
     },
     {
       "name": "Random Trader",
       "trader_id": "random_trader",
-      "cash": 2303.63,
-      "assets_value": 15883.92,
-      "total_value": 18187.55
+      "cash": 4034.81,
+      "assets_value": 14551.54,
+      "total_value": 18586.36
     },
     {
       "name": "Random Buyer",
       "trader_id": "random_buyer",
       "cash": 0.0,
-      "assets_value": 20322.54,
-      "total_value": 20322.54
+      "assets_value": 20461.83,
+      "total_value": 20461.83
     },
     {
       "name": "Random Seller",
